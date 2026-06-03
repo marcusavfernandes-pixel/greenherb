@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f4f7f4;
+    color: #2d2d2d;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: #1b4332;
+    color: white;
+    padding: 20px 0;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 0 20px 20px;
+    border-bottom: 1px solid #2d6a4f;
+    margin-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 12px 20px;
+    color: #b7e4c7;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+
+.sidebar ul li a:hover {
+    background: #2d6a4f;
+    color: white;
+}
+
+/* Conteúdo */
+.conteudo {
+    margin-left: 240px;
+    padding: 30px;
+    flex: 1;
+}
+
+.secao h2 {
+    margin-bottom: 20px;
+    color: #1b4332;
+    font-size: 1.5rem;
+}
+
+.escondido {
+    display: none;
+}
+
+/* Formulários */
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+form input,
+form select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    flex: 1 1 200px;
+}
+
+form button {
+    padding: 10px 20px;
+    background: #1b4332;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+form button:hover {
+    background: #2d6a4f;
+}
+
+/* Lista de itens */
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.card-info {
+    flex: 1;
+}
+
+.card-info p {
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 4px;
+}
+
+.card-info strong {
+    font-size: 1rem;
+    color: #1b4332;
+}
+
+.card-acoes {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-eliminar {
+    padding: 6px 12px;
+    background: #e63946;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+.btn-eliminar:hover {
+    background: #c1121f;
+}
+
+/* Badge de nível/estado */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.badge-informativo {
+    background: #d8f3dc;
+    color: #1b4332;
+}
+
+.badge-aviso {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-critico {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.badge-ativo {
+    background: #d8f3dc;
+    color: #1b4332;
+}
+
+.badge-resolvido {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.badge-ignorado {
+    background: #e2e3e5;
+    color: #41464b;
+}
+
+.badge-pendente {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-executada {
+    background: #d8f3dc;
+    color: #1b4332;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .conteudo {
+        margin-left: 0;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+}
+
+
+
+.auth-bar {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+#auth-status {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1b4332;
+}
+
+.mini-form {
+    margin-bottom: 0;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+    display: flex;
+    gap: 8px;
+}
+
+.mini-form input {
+    padding: 6px 10px;
+    flex: none;
+    width: 180px;
+}
+
+.mini-form button {
+    padding: 6px 15px;
+}

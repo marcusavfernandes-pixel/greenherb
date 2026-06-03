@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenHerb</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="layout">
+        <nav class="sidebar">
+            <div class="logo"> GreenHerb</div>
+            <ul>
+                <li><a href="#" onclick="mostrarSecao('ervas')"> Ervas Aromáticas</a></li>
+                <li><a href="#" onclick="mostrarSecao('planos')"> Planos de Cultivo</a></li>
+                <li><a href="#" onclick="mostrarSecao('lotes')"> Lotes de Cultivo</a></li>
+                <li><a href="#" onclick="mostrarSecao('tarefas')"> Tarefas</a></li>
+                <li><a href="#" onclick="mostrarSecao('medicoes')"> Medições Ambientais</a></li>
+                <li><a href="#" onclick="mostrarSecao('alertas')"> Alertas</a></li>
+                <li><a href="#" onclick="mostrarSecao('utilizadores')"> Utilizadores</a></li>
+                <li><a href="#" onclick="mostrarSecao('logs')"> Logs de Auditoria</a></li>
+            </ul>
+        </nav>
+
+        <main class="conteudo">
+
+            <div class="auth-bar">
+                <div id="auth-status">🔑 Não autenticado. Faz login para operar.</div>
+                <form id="form-login" class="mini-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <button id="btn-logout" class="btn-eliminar escondido" onclick="logout()">Sair</button>
+            </div>
+
+            <section id="secao-ervas" class="secao">
+                <h2> Ervas Aromáticas</h2>
+                <form id="form-erva">
+                    <input type="text" id="erva-nome" placeholder="Nome" required>
+                    <input type="text" id="erva-especie" placeholder="Espécie" required>
+                    <input type="text" id="erva-descricao" placeholder="Descrição">
+                    <button type="submit">Adicionar</button>
+                </form>
+                <div id="lista-ervas" class="lista"></div>
+            </section>
+
+            <section id="secao-planos" class="secao escondido">
+                <h2> Planos de Cultivo</h2>
+                <form id="form-plano">
+                    <input type="text" id="plano-ervaId" placeholder="ID da Erva Aromática" required>
+                    <input type="text" id="plano-nome" placeholder="Nome do plano" required>
+                    <select id="plano-tipo">
+                        <option value="regular">Regular</option>
+                        <option value="emergencia">Emergência</option>
+                        <option value="pontual">Pontual</option>
+                    </select>
+                    <input type="number" id="plano-duracao" placeholder="Duração (dias)" required>
+                    <input type="number" id="plano-tempMin" placeholder="Temperatura Mín.">
+                    <input type="number" id="plano-tempMax" placeholder="Temperatura Máx.">
+                    <input type="number" id="plano-humMin" placeholder="Humidade Mín.">
+                    <input type="number" id="plano-humMax" placeholder="Humidade Máx.">
+                    <input type="text" id="plano-rega" placeholder="Plano de Rega">
+                    <input type="text" id="plano-fertilizacao" placeholder="Plano de Fertilização">
+                    <button type="submit">Adicionar</button>
+                </form>
+                <div id="lista-planos" class="lista"></div>
+                </< /section>
+
+                <section id="secao-lotes" class="secao escondido">
+                    <h2> Lotes de Cultivo</h2>
+                    <form id="form-lote">
+                        <input type="text" id="lote-planoId" placeholder="ID do Plano de Cultivo" required>
+                        <input type="date" id="lote-dataInicio" required>
+                        <input type="date" id="lote-dataFimPrevista">
+                        <select id="lote-estado">
+                            <option value="ativo">Ativo</option>
+                            <option value="concluido">Concluído</option>
+                            <option value="comprometido">Comprometido</option>
+                        </select>
+                        <input type="text" id="lote-localizacao" placeholder="Localização">
+                        <button type="submit">Adicionar</button>
+                    </form>
+                    <div id="lista-lotes" class="lista"></div>
+                </section>
+
+                <section id="secao-tarefas" class="secao escondido">
+                    <h2> Tarefas</h2>
+                    <form id="form-tarefa">
+                        <input type="text" id="tarefa-loteId" placeholder="ID do Lote de Cultivo" required>
+                        <select id="tarefa-tipo">
+                            <option value="rega">Rega</option>
+                            <option value="fertilizacao">Fertilização</option>
+                            <option value="colheita">Colheita</option>
+                            <option value="monitorizacao">Monitorização</option>
+                        </select>
+                        <input type="text" id="tarefa-descricao" placeholder="Descrição" required>
+                        <input type="date" id="tarefa-dataPrevista" required>
+                        <select id="tarefa-estado">
+                            <option value="pendente">Pendente</option>
+                            <option value="executada">Executada</option>
+                        </select>
+                        <button type="submit">Adicionar</button>
+                    </form>
+                    <div id="lista-tarefas" class="lista"></div>
+                </section>
+
+                <section id="secao-medicoes" class="secao escondido">
+                    <h2> Medições Ambientais</h2>
+                    <form id="form-medicao">
+                        <input type="text" id="medicao-loteId" placeholder="ID do Lote de Cultivo" required>
+                        <input type="number" id="medicao-temperatura" placeholder="Temperatura (°C)" required>
+                        <input type="number" id="medicao-humidade" placeholder="Humidade (%)" required>
+                        <input type="number" id="medicao-luminosidade" placeholder="Luminosidade (lux)" required>
+                        <input type="datetime-local" id="medicao-dataHora" required>
+                        <input type="text" id="medicao-observacao" placeholder="Observação">
+                        <button type="submit">Registar</button>
+                    </form>
+                    <div id="lista-medicoes" class="lista"></div>
+                </section>
+
+                <section id="secao-alertas" class="secao escondido">
+                    <h2> Alertas</h2>
+                    <form id="form-alerta">
+                        <input type="text" id="alerta-loteId" placeholder="ID do Lote de Cultivo" required>
+                        <input type="text" id="alerta-mensagem" placeholder="Mensagem" required>
+                        <select id="alerta-nivel">
+                            <option value="informativo">Informativo</option>
+                            <option value="aviso">Aviso</option>
+                            <option value="critico">Crítico</option>
+                        </select>
+                        <select id="alerta-estado">
+                            <option value="ativo">Ativo</option>
+                            <option value="resolvido">Resolvido</option>
+                            <option value="ignorado">Ignorado</option>
+                        </select>
+                        <input type="text" id="alerta-justificacao"
+                            placeholder="Justificação (obrigatória se ignorado)">
+                        <input type="datetime-local" id="alerta-dataHora" required>
+                        <button type="submit">Criar Alerta</button>
+                    </form>
+                    <div id="lista-alertas" class="lista"></div>
+                </section>
+
+                <section id="secao-utilizadores" class="secao escondido">
+                    <h2> Criar Utilizador (Registo)</h2>
+                    <form id="form-utilizador">
+                        <input type="text" id="utilizador-nome" placeholder="Nome" required>
+                        <input type="email" id="utilizador-email" placeholder="Email" required>
+                        <input type="password" id="utilizador-password" placeholder="Password" required>
+                        <select id="utilizador-tipo">
+                            <option value="tecnico">Técnico</option>
+                            <option value="responsavel">Responsável</option>
+                            <option value="administrador">Administrador</option>
+                        </select>
+                        <button type="submit">Registar</button>
+                    </form>
+                    <div id="lista-utilizadores" class="lista"></div>
+                </section>
+
+                <section id="secao-logs" class="secao escondido">
+                    <h2> Logs de Auditoria</h2>
+                    <div id="lista-logs" class="lista"></div>
+                </section>
+
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
